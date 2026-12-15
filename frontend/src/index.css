@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF8F5;
+  --color-ivory-warm: #F4EFE6;
+  --color-surface: #FFFFFF;
+  --color-espresso: #1A1816;
+  --color-espresso-soft: #2A2623;
+  --color-gold: #C5A059;
+  --color-gold-dark: #9A7835;
+  --color-gold-light: #EAD8B3;
+  --color-emerald-royal: #0F5C4E;
+  --color-emerald-dark: #0B463B;
+
+  --font-arabic-display: "Cairo", "Tajawal", sans-serif;
+  --font-arabic-body: "Tajawal", "Cairo", sans-serif;
+  --font-luxury-serif: "Playfair Display", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF8F5;
+    color: #1A1816;
+  }
+
+  html[lang="ar"] body {
+    font-family: "Tajawal", "Cairo", sans-serif;
+    line-height: 2.1;
+  }
+
+  html[lang="en"] body {
+    font-family: "Cairo", "Tajawal", sans-serif;
+    line-height: 1.65;
+  }
+
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] h4 {
+    font-family: "Cairo", "Tajawal", sans-serif;
+  }
+
+  html[lang="en"] h1,
+  html[lang="en"] h2 {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+.rtl-leading {
+  line-height: 2.1;
+}
+
+.font-cairo {
+  font-family: "Cairo", "Tajawal", sans-serif;
+}
+
+.font-tajawal {
+  font-family: "Tajawal", "Cairo", sans-serif;
+}
+
+.font-luxury-serif {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+@keyframes fadeInGrid {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-grid {
+  animation: fadeInGrid 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 500ms ease-out,
+    transform 500ms ease-out;
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-item,
+  .reveal-visible,
+  .animate-fade-grid {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
