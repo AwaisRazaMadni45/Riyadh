@@ -19,7 +19,7 @@ Two terminals:
 
 ```
 npm run dev:backend      # http://localhost:5000
-npm run dev:frontend     # http://localhost:3000   (admin: http://localhost:3000/admin)
+npm run dev:frontend     # http://localhost:3000  (admin: http://localhost:3000/admin)
 ```
 
 If `VITE_API_URL` is empty the website shows built-in sample content and the admin panel cannot log in.
