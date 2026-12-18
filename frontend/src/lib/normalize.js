@@ -17,6 +17,7 @@ export function normalizeProduct(product) {
     priceText: filled(product.priceText),
     leadTime: filled(product.leadTime),
     images,
+    imageCaptions: Array.isArray(product.imageCaptions) ? product.imageCaptions : [],
     image: images[0] || '',
     featured: Boolean(product.isFeatured),
   };

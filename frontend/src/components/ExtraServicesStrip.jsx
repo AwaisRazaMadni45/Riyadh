@@ -26,8 +26,8 @@ export function ExtraServicesStrip() {
             const localizedName = t(srv.title);
             const waText =
               lang === 'ar'
-                ? `السلام عليكم المعلم عدنان، أرغب بالاستفسار عن خدمة: ${srv.arabicExact}`
-                : `Hello Al-Muallim Adnan, I would like to ask about "${localizedName}" (${srv.arabicExact}).`;
+                ? `السلام عليكم، أرغب بالاستفسار عن خدمة: ${srv.arabicExact}`
+                : `Hello, I would like to ask about "${localizedName}" (${srv.arabicExact}).`;
 
             return (
               <ScrollReveal key={srv.id} delayMs={idx * 55} className="flex">

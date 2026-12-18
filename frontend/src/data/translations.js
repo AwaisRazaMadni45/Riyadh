@@ -22,8 +22,8 @@ export const UI = {
   },
   hero: {
     pill: {
-      ar: 'دار المعلم عدنان للتفصيل الفاخر • حي المرسلات، الرياض',
-      en: 'Al-Muallim Adnan Luxury Atelier • Al-Mursalat, Riyadh',
+      ar: 'تفصيل ستائر ومجالس الرياض | التنجيد والمفروشات',
+      en: 'Riyadh Curtains & Majlis | Upholstery & Furnishings',
     },
     headingStart: {
       ar: 'فخامة تفصيل',
@@ -46,8 +46,8 @@ export const UI = {
       en: 'Tailored in Riyadh',
     },
     subtitle: {
-      ar: 'بإشراف المعلم عدنان، نجمع بين أرقى الأقمشة التركية والأوروبية والإسفنج عالي الكثافة والخياطة المتقنة لنصنع لمنزلك ومجلسك حضوراً ملكياً استثنائياً.',
-      en: 'Supervised by Al-Muallim Adnan, we blend Turkish and European textiles, high-density foam, and master tailoring to bring regal comfort to your Riyadh residence.',
+      ar: 'نجمع بين أرقى الأقمشة التركية والأوروبية والإسفنج عالي الكثافة والخياطة المتقنة لنصنع لمنزلك ومجلسك حضوراً ملكياً استثنائياً.',
+      en: 'We blend Turkish and European textiles, high-density foam, and master tailoring to bring regal comfort to your Riyadh residence.',
     },
     primaryCta: {
       ar: 'اطلب عبر واتساب',
@@ -137,7 +137,7 @@ export const UI = {
     },
     subtitle: {
       ar: 'نصل إليك في منزلك بالرياض لأخذ المقاسات بدقة وعرض أحدث كتالوجات الأقمشة الفاخرة مع استشارة مجانية لاختيار الألوان الأنسب.',
-      en: 'Al-Muallim Adnan brings curated Turkish & European fabric books directly to your home for precise measurement and color consultation — completely free.',
+      en: 'We bring curated Turkish & European fabric books directly to your home for precise measurement and color consultation — completely free.',
     },
     whatsappBtn: {
       ar: 'احجز موعدك عبر واتساب',
@@ -146,16 +146,20 @@ export const UI = {
   },
   productsPage: {
     pill: {
-      ar: 'كتالوج المنتجات الكامل',
-      en: 'Complete Product Catalog',
+      ar: 'مجموعتنا المختارة',
+      en: 'Our Curated Collection',
     },
     headingA: {
       ar: 'تشكيلة فاخرة من',
-      en: 'Explore Our',
+      en: 'Handcrafted',
     },
     headingGold: {
       ar: 'الستائر والكنب والمجالس',
       en: 'Curtains, Sofas & Majlis',
+    },
+    sub: {
+      ar: 'اختر القسم، ثم اضغط على أي منتج لمشاهدة جميع صوره وتفاصيله، واطلبه مباشرة عبر واتساب.',
+      en: 'Pick a category, then tap any product to see all of its photos and details, and order straight on WhatsApp.',
     },
     allFilter: {
       ar: 'جميع الأقسام',
@@ -172,6 +176,34 @@ export const UI = {
     requestQuote: {
       ar: 'اطلب تسعيرة',
       en: 'Get Quote',
+    },
+    photosLabel: {
+      ar: 'صور',
+      en: 'photos',
+    },
+    viewPhotos: {
+      ar: 'عرض الصور',
+      en: 'View photos',
+    },
+    itemsLabel: {
+      ar: 'منتج',
+      en: 'products',
+    },
+    leadTimeLabel: {
+      ar: 'مدة التنفيذ',
+      en: 'Lead time',
+    },
+    detailsTitle: {
+      ar: 'تفاصيل المنتج',
+      en: 'Product details',
+    },
+    loadMore: {
+      ar: 'عرض المزيد',
+      en: 'Load more',
+    },
+    ofLabel: {
+      ar: 'من',
+      en: 'of',
     },
   },
   galleryPage: {
@@ -206,8 +238,8 @@ export const UI = {
       en: 'Our Heritage & Craft',
     },
     headingA: {
-      ar: 'المعلم عدنان —',
-      en: 'Al-Muallim Adnan —',
+      ar: 'تفصيل —',
+      en: 'Tafseel —',
     },
     headingGold: {
       ar: 'إتقان الخياطة وفخامة التفاصيل',
@@ -246,8 +278,8 @@ export const UI = {
         num: '03',
         title: { ar: 'التفصيل المتقن في الورشة', en: 'Master Atelier Tailoring' },
         desc: {
-          ar: 'تفصيل وتنجيد دقيق تحت إشراف المعلم عدنان بأحدث المعدات والخامات.',
-          en: 'Precision cutting, reinforced timber framing, and couture stitching under Master Adnan.',
+          ar: 'تفصيل وتنجيد دقيق بأحدث المعدات والخامات.',
+          en: 'Precision cutting, reinforced timber framing, and couture stitching.',
         },
       },
       {
@@ -274,8 +306,8 @@ export const UI = {
       en: 'Tailoring Quote',
     },
     sub: {
-      ar: 'اختر القسم المطلوب وأدخل تفاصيل المساحة التقريبية، وسيتم تجهيز رسالتك وإرسالها مباشرة عبر واتساب إلى المعلم عدنان للرد السريع.',
-      en: 'Select your category and approximate dimensions below — your formatted quote request opens directly in WhatsApp with Al-Muallim Adnan.',
+      ar: 'اختر القسم المطلوب وأدخل تفاصيل المساحة التقريبية، وسيتم تجهيز رسالتك وإرسالها مباشرة عبر واتساب إلينا للرد السريع.',
+      en: 'Select your category and approximate dimensions below — your formatted quote request opens directly in WhatsApp with our team.',
     },
     selectCategory: {
       ar: '1. اختر القسم المطلوب',
@@ -302,7 +334,7 @@ export const UI = {
       { id: 'luxury-turkish', ar: 'مخمل / جاكار تركي فاخر', en: 'Premium Turkish Velvet / Jacquard' },
       { id: 'european-designer', ar: 'أقمشة أوروبية فاخرة', en: 'European Designer Collection' },
       { id: 'practical-modern', ar: 'عملي عصري مقاوم للبقع', en: 'Practical Stain-Resistant Modern' },
-      { id: 'advise-me', ar: 'أرغب بمشورة المعلم عدنان مع العينات', en: 'Advise me with home samples' },
+      { id: 'advise-me', ar: 'أرغب بمشورة مع العينات', en: 'Advise me with home samples' },
     ],
     notesLabel: { ar: 'ملاحظات إضافية أو الألوان المفضلة', en: 'Notes or Color Preferences' },
     notesPlaceholder: {
@@ -336,8 +368,8 @@ export const UI = {
       en: 'Connect with',
     },
     headingEmerald: {
-      ar: 'المعلم / عدنان مباشرة',
-      en: 'Al-Muallim Adnan',
+      ar: 'ستائر ومجالس الرياض مباشرة',
+      en: 'Riyadh Curtains & Majlis',
     },
     sub: {
       ar: 'يسعدنا تواصلك عبر الواتساب أو الاتصال المباشر لحجز موعد القياس المنزلي المجاني أو زيارة معرضنا في حي المرسلات بالرياض.',
@@ -363,8 +395,8 @@ export const UI = {
   footer: {
     aboutHeading: { ar: 'من نحن', en: 'ABOUT US' },
     aboutText: {
-      ar: 'يُعد دار المعلم عدنان من أبرز مشاغل التفصيل الفاخر في الرياض، متخصصون في تفصيل الستائر العصرية، المجالس العربية الأصيلة، الكنب المودرن، وخدمات التنجيد الاحترافية بأرقى الأقمشة والإسفنج عالي الكثافة منذ سنوات طويلة لنحظى بثقة عملائنا في جميع أحياء الرياض.',
-      en: 'Al-Muallim Adnan is a trusted Riyadh atelier specializing in bespoke curtains, royal Arabic majlis, modern sofas, and master upholstery craftsmanship. We pair premium imported fabrics with high-density foam and tailored precision to bring lasting elegance to Riyadh homes.',
+      ar: 'يُعد مشغل تفصيل من أبرز مشاغل التفصيل الفاخر في الرياض، متخصصون في تفصيل الستائر العصرية، المجالس العربية الأصيلة، الكنب المودرن، وخدمات التنجيد الاحترافية بأرقى الأقمشة والإسفنج عالي الكثافة منذ سنوات طويلة لنحظى بثقة عملائنا في جميع أحياء الرياض.',
+      en: 'Tafseel is a trusted Riyadh atelier specializing in bespoke curtains, royal Arabic majlis, modern sofas, and master upholstery craftsmanship. We pair premium imported fabrics with high-density foam and tailored precision to bring lasting elegance to Riyadh homes.',
     },
     quickLinks: { ar: 'روابط سريعة', en: 'QUICK LINKS' },
     linksLeft: {
@@ -408,8 +440,8 @@ export const UI = {
       en: 'Please enter a valid email address.',
     },
     rights: {
-      ar: '© 2026 المعلم عدنان (Al-Muallim Adnan). جميع الحقوق محفوظة.',
-      en: '© 2026 Al-Muallim Adnan (المعلم عدنان). All rights reserved.',
+      ar: '© 2026 تفصيل ستائر ومجالس الرياض. جميع الحقوق محفوظة.',
+      en: '© 2026 Tafseel Curtains & Majlis Riyadh. All rights reserved.',
     },
     privacyPolicy: {
       ar: 'سياسة الخصوصية',
@@ -420,8 +452,8 @@ export const UI = {
       en: 'Terms of Service',
     },
     privacyBody: {
-      ar: 'نحترم خصوصيتك بالكامل في دار المعلم عدنان. تُستخدم بيانات التواصل والمقاسات التي تشاركها معنا عبر الموقع أو الواتساب حصرياً لتنسيق زيارات القياس المنزلي المجانية وتقديم عروض الأسعار ومتابعة تنفيذ طلبك في الرياض، ولا تتم مشاركتها مع أي طرف ثالث.',
-      en: 'At Al-Muallim Adnan, we respect your privacy. Any contact details, email subscriptions, or room measurements you share are used strictly to coordinate free Riyadh home visits, custom quotes, and fabric updates, and are never sold or shared with third parties.',
+      ar: 'نحترم خصوصيتك بالكامل في تفصيل. تُستخدم بيانات التواصل والمقاسات التي تشاركها معنا عبر الموقع أو الواتساب حصرياً لتنسيق زيارات القياس المنزلي المجانية وتقديم عروض الأسعار ومتابعة تنفيذ طلبك في الرياض، ولا تتم مشاركتها مع أي طرف ثالث.',
+      en: 'At Tafseel, we respect your privacy. Any contact details, email subscriptions, or room measurements you share are used strictly to coordinate free Riyadh home visits, custom quotes, and fabric updates, and are never sold or shared with third parties.',
     },
     termsBody: {
       ar: 'تُحتسب الأسعار المعروضة كتقديرات ابتدائية بالمتر أو الطقم، ويتم تثبيت السعر النهائي وموعد التسليم بدقة بعد زيارة القياس المنزلي المجانية واختيار خامة القماش والإسفنج. تشمل خدماتنا التفصيل والتركيب الاحترافي في جميع أحياء الرياض.',
@@ -528,18 +560,18 @@ export const UI = {
     seo: {
       home: {
         title: {
-          ar: 'المعلم عدنان للستائر والمجالس الفاخرة | تفصيل ستائر وكنب ومجالس بالرياض',
-          en: 'Al-Muallim Adnan | Luxury Curtains, Sofas & Arabic Majlis Tailoring in Riyadh',
+          ar: 'تفصيل ستائر ومجالس الرياض | التنجيد والمفروشات',
+          en: 'Riyadh Curtains & Majlis | Upholstery & Furnishings',
         },
         description: {
-          ar: 'تفصيل ستائر ويفي وبلاك أوت ومخمل، شيفون، ستائر رول، مجالس عربية فاخرة، كنب مودرن وتنجيد في الرياض بحي المرسلات بإشراف المعلم عدنان مع قياس منزلي مجاني.',
+          ar: 'تفصيل ستائر ويفي وبلاك أوت ومخمل، شيفون، ستائر رول، مجالس عربية فاخرة، كنب مودرن وتنجيد في الرياض بحي المرسلات مع قياس منزلي مجاني.',
           en: 'Custom wave & blackout curtains, sheer drapes, motorized roller blinds, royal Arabic majlis, and luxury sofa upholstery in Al-Mursalat, Riyadh. Free home measurement.',
         },
       },
       products: {
         title: {
-          ar: 'المنتجات والأقسام | المعلم عدنان للستائر والمجالس — الرياض',
-          en: 'Products & Collections | Al-Muallim Adnan Curtains & Majlis Riyadh',
+          ar: 'المنتجات والأقسام | تفصيل ستائر ومجالس الرياض',
+          en: 'Products & Collections | Riyadh Curtains & Majlis',
         },
         description: {
           ar: 'استعرض تشكيلة الستائر الفاخرة، المجالس العربية، الكنب المودرن وخدمات التنجيد في الرياض مع إمكانية الطلب المباشر عبر واتساب.',
@@ -548,8 +580,8 @@ export const UI = {
       },
       gallery: {
         title: {
-          ar: 'معرض أعمالنا في الرياض | المعلم عدنان للستائر والمجالس',
-          en: 'Completed Projects Gallery | Al-Muallim Adnan Riyadh',
+          ar: 'معرض أعمالنا في الرياض | تفصيل ستائر ومجالس الرياض',
+          en: 'Completed Projects Gallery | Riyadh Curtains & Majlis',
         },
         description: {
           ar: 'شاهد نماذج من أعمالنا المنفذة في أحياء الرياض لتفصيل الستائر والمجالس العربية والكنب الفاخر.',
@@ -558,32 +590,32 @@ export const UI = {
       },
       about: {
         title: {
-          ar: 'من نحن | المعلم عدنان للستائر والمجالس — الرياض',
-          en: 'About Al-Muallim Adnan | Riyadh Luxury Tailoring Workshop',
+          ar: 'من نحن | تفصيل ستائر ومجالس الرياض',
+          en: 'About Us | Riyadh Curtains & Majlis',
         },
         description: {
-          ar: 'تعرف على خبرة المعلم عدنان في تفصيل الستائر والمجالس والكنب في حي المرسلات بالرياض وخطوات العمل الاحترافية.',
-          en: 'Learn about Al-Muallim Adnan’s Al-Mursalat tailoring atelier, 4-step bespoke process, and specialty Riyadh decor services.',
+          ar: 'تعرف على خبرة تفصيل في تفصيل الستائر والمجالس والكنب في حي المرسلات بالرياض وخطوات العمل الاحترافية.',
+          en: 'Learn about Tafseel’s Al-Mursalat tailoring atelier, 4-step bespoke process, and specialty Riyadh decor services.',
         },
       },
       quote: {
         title: {
-          ar: 'اطلب تسعيرة وقياساً مجانياً | المعلم عدنان — الرياض',
-          en: 'Request a Free Tailoring Quote | Al-Muallim Adnan Riyadh',
+          ar: 'اطلب تسعيرة وقياساً مجانياً | تفصيل ستائر ومجالس الرياض',
+          en: 'Request a Free Tailoring Quote | Riyadh Curtains & Majlis',
         },
         description: {
           ar: 'احصل على تسعيرة سريعة ومجانية لتفصيل الستائر والكنب والمجالس العربية في الرياض عبر واتساب مباشرة.',
-          en: 'Build your custom curtain, sofa, or Arabic majlis quote in seconds and send it directly via WhatsApp to Al-Muallim Adnan.',
+          en: 'Build your custom curtain, sofa, or Arabic majlis quote in seconds and send it directly via WhatsApp to Tafseel.',
         },
       },
       contact: {
         title: {
-          ar: 'اتصل بنا وموقع المعرض | المعلم عدنان — الرياض',
-          en: 'Contact & Riyadh Showroom Map | Al-Muallim Adnan',
+          ar: 'اتصل بنا وموقع المعرض | تفصيل ستائر ومجالس الرياض',
+          en: 'Contact & Riyadh Showroom Map | Riyadh Curtains & Majlis',
         },
         description: {
-          ar: 'تواصل مباشرة مع المعلم عدنان عبر الاتصال أو الواتساب أو زر معرضنا في حي المرسلات بطريق الملك عبد الله بالرياض.',
-          en: 'Call or message Al-Muallim Adnan on WhatsApp, or visit our showroom at 2833 King Abdullah Rd, Al-Mursalat, Riyadh.',
+          ar: 'تواصل مباشرة معنا عبر الاتصال أو الواتساب أو زر معرضنا في حي المرسلات بطريق الملك عبد الله بالرياض.',
+          en: 'Call or message Tafseel on WhatsApp, or visit our showroom at 2833 King Abdullah Rd, Al-Mursalat, Riyadh.',
         },
       },
     },

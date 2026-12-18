@@ -1,4 +1,4 @@
-import { Eye, EyeOff, PackageOpen, Pencil, Plus, Search, Star, Trash2 } from 'lucide-react';
+import { Eye, EyeOff, PackageOpen, Pencil, Plus, Search, Star, Trash2, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { CATEGORIES } from '../../data/catalog';
 import { adminApi } from '../api';
@@ -36,7 +36,21 @@ export function ProductsListPage() {
   const [status, setStatus] = useState('');
   const [page, setPage] = useState(1);
   const [toDelete, setToDelete] = useState(null);
-  const q = useDebounced(search);
+  // `q` is the search that is actually applied. It follows the typing after a
+  // short pause, and the icon or Enter applies it immediately.
+  const [q, setQ] = useState('');
+  useEffect(() => {
+    const timer = setTimeout(() => setQ(search.trim()), 450);
+    return () => clearTimeout(timer);
+  }, [search]);
+  const runSearch = (event) => {
+    event?.preventDefault();
+    setQ(search.trim());
+  };
+  const clearSearch = () => {
+    setSearch('');
+    setQ('');
+  };
 
   useEffect(() => setPage(1), [q, categoryId, status]);
 
@@ -85,15 +99,33 @@ export function ProductsListPage() {
       </PageHeader>
 
       <Card className="grid gap-3 sm:grid-cols-3">
-        <div className="relative sm:col-span-1">
+        <form role="search" onSubmit={runSearch} className="relative sm:col-span-1">
           <TextField
             label={t('prod.searchPh')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             maxLength={80}
+            autoComplete="off"
+            style={{ paddingInlineEnd: search ? '4.75rem' : '2.75rem' }}
           />
-          <Search className="absolute end-3 top-[38px] w-4 h-4 text-[#6B645C] pointer-events-none" />
-        </div>
+          {search && (
+            <button
+              type="button"
+              onClick={clearSearch}
+              aria-label={t('prod.clearSearch')}
+              className="absolute end-11 top-[29px] h-8 w-8 inline-flex items-center justify-center rounded-lg text-[#6B645C] hover:bg-[#F3EFE8] cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+          <button
+            type="submit"
+            aria-label={t('prod.searchBtn')}
+            className="absolute end-1.5 top-[29px] h-8 w-8 inline-flex items-center justify-center rounded-lg text-[#0F5C4E] hover:bg-[#F3EFE8] cursor-pointer"
+          >
+            <Search className="w-4 h-4" />
+          </button>
+        </form>
         <SelectField label={t('f.category')} value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
           <option value="">{t('prod.allCategories')}</option>
           {CATEGORIES.map((c) => (

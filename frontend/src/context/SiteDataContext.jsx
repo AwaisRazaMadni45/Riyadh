@@ -52,7 +52,23 @@ export function SiteDataProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    if (API_ENABLED) load();
+    if (!API_ENABLED) return;
+    load();
+
+    // Refresh public data after an admin save in this tab or when returning
+    // to a tab that was already open while the admin made changes elsewhere.
+    const refresh = () => load();
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') load();
+    };
+    window.addEventListener('site-data:refresh', refresh);
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('site-data:refresh', refresh);
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
   }, [load]);
 
   const value = useMemo(() => ({ ...state, version, reload: load }), [state, version, load]);

@@ -20,6 +20,12 @@ function readProduct(body = {}) {
     priceText: bilingual(body.priceText, { field: 'priceText', max: 120 }),
     leadTime: bilingual(body.leadTime, { field: 'leadTime', max: 80 }),
     images: imageList(body.images, { field: 'images', min: 1, max: 8 }),
+    imageCaptions: Array.isArray(body.imageCaptions)
+      ? body.imageCaptions.slice(0, 8).map((caption) => ({
+          ar: str(caption?.ar, { field: 'imageCaptions.ar', max: 140 }),
+          en: str(caption?.en, { field: 'imageCaptions.en', max: 140 }),
+        }))
+      : [],
     isFeatured: body.isFeatured === true,
     isActive: body.isActive !== false,
   };

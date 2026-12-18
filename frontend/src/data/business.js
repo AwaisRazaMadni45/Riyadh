@@ -3,18 +3,23 @@ const MAPS_ADDRESS_QUERY = '2833 King Abdullah Rd, Riyadh 12444, Saudi Arabia';
 
 export const BUSINESS = {
   brandName: {
-    ar: 'المعلم عدنان للستائر والمجالس الفاخرة',
-    en: 'Al-Muallim Adnan Curtains & Majlis',
+    ar: 'تفصيل ستائر ومجالس الرياض | التنجيد والمفروشات',
+    en: 'Tafseel Curtains & Majlis Riyadh | Upholstery & Furnishings',
   },
 
   brandShort: {
-    ar: 'المعلم عدنان',
-    en: 'Al-Muallim Adnan',
+    ar: 'ستائر ومجالس الرياض',
+    en: 'Riyadh Curtains & Majlis',
+  },
+
+  brandTagline: {
+    ar: 'التنجيد والمفروشات',
+    en: 'Upholstery & Furnishings',
   },
 
   contactPerson: {
-    ar: 'المعلم / عدنان',
-    en: 'Al-Muallim Adnan',
+    ar: 'ستائر ومجالس الرياض',
+    en: 'Riyadh Curtains & Majlis',
   },
 
   phone: {
@@ -181,8 +186,8 @@ export const BUSINESS = {
 };
 
 const DEFAULT_WHATSAPP_MESSAGES = {
-  ar: 'السلام عليكم المعلم عدنان، أرغب بالاستفسار عن تفصيل الستائر أو الكنب أو المجالس العربية وحجز موعد للقياس المنزلي المجاني في الرياض.',
-  en: 'Hello Al-Muallim Adnan, I would like to inquire about custom curtains, sofas, or Arabic majlis tailoring and book a free home measurement in Riyadh.',
+  ar: 'السلام عليكم، أرغب بالاستفسار عن تفصيل الستائر أو الكنب أو المجالس العربية وحجز موعد للقياس المنزلي المجاني في الرياض.',
+  en: 'Hello, I would like to inquire about custom curtains, sofas, or Arabic majlis tailoring and book a free home measurement in Riyadh.',
 };
 
 export function getWhatsAppUrl(lang, customMessage) {

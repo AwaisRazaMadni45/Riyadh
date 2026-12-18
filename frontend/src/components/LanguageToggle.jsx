@@ -6,7 +6,8 @@ const OPTIONS = [
   { id: 'en', label: 'English', name: 'English' },
 ];
 
-// Large, high-contrast language switch that stays visible on phones.
+// Compact on phones so the logo, this switch and the menu button always fit on
+// one line (the old version pushed the menu button off-screen in English).
 export function LanguageToggle() {
   const { lang, setLang } = useLanguage();
 
@@ -14,9 +15,9 @@ export function LanguageToggle() {
     <div
       role="group"
       aria-label="Language / اللغة"
-      className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[#171513] border-2 border-[#C5A059] shadow-md"
+      className="inline-flex shrink-0 items-center gap-0 rounded-xl border-2 border-[#C5A059] bg-[#171513] p-0.5 shadow-md sm:rounded-2xl sm:p-1"
     >
-      <Globe className="w-4 h-4 text-[#C5A059] ms-2 me-0.5 shrink-0 hidden sm:block" aria-hidden="true" />
+      <Globe className="ms-2 me-0.5 hidden h-4 w-4 shrink-0 text-[#C5A059] sm:block" aria-hidden="true" />
       {OPTIONS.map((option) => {
         const selected = lang === option.id;
         return (
@@ -27,7 +28,7 @@ export function LanguageToggle() {
             onClick={() => setLang(option.id)}
             aria-pressed={selected}
             aria-label={option.name}
-            className={`min-h-[44px] min-w-[64px] px-3 sm:px-4 rounded-xl text-sm sm:text-base font-extrabold whitespace-nowrap transition-colors cursor-pointer ${
+            className={`min-h-[38px] min-w-[44px] cursor-pointer whitespace-nowrap rounded-lg px-2 text-[11px] font-extrabold transition-colors min-[380px]:px-2.5 min-[380px]:text-xs sm:min-h-[44px] sm:min-w-[64px] sm:rounded-xl sm:px-4 sm:text-base ${
               selected
                 ? 'bg-[#C5A059] text-[#171513] shadow-xs'
                 : 'bg-transparent text-[#EAD8B3] hover:bg-[#2A2622]'

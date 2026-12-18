@@ -47,15 +47,19 @@ export function DiscoveryFilterTabs({
   onChange,
   counts,
   showVisualCircles = false,
+  showRecentWork = true,
 }) {
   const { t, isRtl } = useLanguage();
+  const tabs = showRecentWork
+    ? ORDERED_TABS
+    : ORDERED_TABS.filter((tabId) => tabId !== 'recent-work');
 
   return (
     <div className="space-y-6">
       {showVisualCircles && (
         <div className="w-full max-w-full overflow-x-auto no-scrollbar py-2">
-          <div className="inline-flex min-w-full lg:grid lg:grid-cols-7 items-start gap-4 sm:gap-5 px-1">
-            {ORDERED_TABS.map((tabId) => {
+          <div className="inline-flex min-w-full lg:grid lg:grid-cols-6 items-start gap-4 sm:gap-5 px-1">
+            {tabs.map((tabId) => {
               const isActive = activeTab === tabId;
               return (
                 <button
@@ -119,7 +123,7 @@ export function DiscoveryFilterTabs({
           aria-label="Category filter tabs"
           className="inline-flex min-w-full sm:min-w-0 items-center gap-2 p-1.5 rounded-2xl bg-[#FAF8F5] border border-[#C5A059]/30"
         >
-          {ORDERED_TABS.map((tabId) => {
+          {tabs.map((tabId) => {
             const isActive = activeTab === tabId;
             const count = counts?.[tabId];
             return (

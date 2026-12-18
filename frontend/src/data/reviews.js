@@ -15,8 +15,8 @@ export const REVIEWS = [
       en: 'Royal Arabic Majlis & Blackout Curtains',
     },
     comment: {
-      ar: 'ما شاء الله شغل متقن جداً، المعلم عدنان حضر بنفسه بعينات الأقمشة وأخذ المقاسات بدقة. تفصيل المجلس والستائر طلع أفخم مما توقعت وبموعد التسليم تماماً.',
-      en: 'Master Adnan personally visited with fabric catalogs and measured every corner accurately. The majlis stitching, dense foam comfort, and blackout curtain finish exceeded expectations right on schedule.',
+      ar: 'ما شاء الله شغل متقن جداً، المعلم حضر بنفسه بعينات الأقمشة وأخذ المقاسات بدقة. تفصيل المجلس والستائر طلع أفخم مما توقعت وبموعد التسليم تماماً.',
+      en: 'The master personally visited with fabric catalogs and measured every corner accurately. The majlis stitching, dense foam comfort, and blackout curtain finish exceeded expectations right on schedule.',
     },
     rating: 5,
   },

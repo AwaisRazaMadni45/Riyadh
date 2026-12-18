@@ -19,8 +19,6 @@ import { ProductModal } from '../components/ProductModal';
 import { ReviewsSection } from '../components/ReviewsSection';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { SectionHeader } from '../components/SectionHeader';
-import { WorkCard } from '../components/WorkCard';
-import { WorkLightbox } from '../components/WorkLightbox';
 import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
 import { BUSINESS, getWhatsAppUrl } from '../data/business';
@@ -30,19 +28,21 @@ import { UI } from '../data/translations';
 
 export function HomePage({ onNavigate }) {
   const { lang, t, isRtl } = useLanguage();
-  const { products: PRODUCTS, work: RECENT_WORK, status, failed, reload } = useSiteData();
+  const { products: PRODUCTS, status, failed, reload } = useSiteData();
   const [activeTab, setActiveTab] = useState('all');
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   const filteredProducts =
     activeTab === 'all'
       ? PRODUCTS
-      : activeTab === 'recent-work'
-        ? []
-        : PRODUCTS.filter((p) => TAB_CATEGORY_MAP[activeTab].includes(p.categoryId));
+      : PRODUCTS.filter((p) => TAB_CATEGORY_MAP[activeTab].includes(p.categoryId));
+
+  // Home shows a short preview: 6 on laptops (2 rows of 3), 4 on phones and
+  // tablets. The full list lives on the Products page.
+  const homeProducts = filteredProducts.slice(0, 6);
 
   const tabCounts = {
     all: PRODUCTS.length,
@@ -61,7 +61,6 @@ export function HomePage({ onNavigate }) {
     upholstery: PRODUCTS.filter((p) =>
       TAB_CATEGORY_MAP.upholstery.includes(p.categoryId)
     ).length,
-    'recent-work': RECENT_WORK.length,
   };
 
   return (
@@ -113,7 +112,7 @@ export function HomePage({ onNavigate }) {
               >
                 {t(UI.hero.headingGold)}
               </span>{' '}
-              <span>{t(UI.hero.headingMiddle)} </span>
+              <span>{t(UI.hero.headingMiddle)}{'\u00A0'}</span>
               <span
                 className={`text-[#C5A059] ${
                   !isRtl ? 'italic font-semibold' : ''
@@ -185,7 +184,7 @@ export function HomePage({ onNavigate }) {
             </div>
           </div>
 
-          <div className="hidden md:grid mt-12 pt-6 border-t border-[#EAD8B3]/25 grid-cols-3 gap-6">
+          <div className="grid mt-8 md:mt-12 pt-6 border-t border-[#EAD8B3]/25 grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6">
             {UI.hero.trustItems.map((item, idx) => (
               <div key={idx} className="flex items-center gap-3">
                 <span className="w-6 h-6 rounded-full bg-[#C5A059]/20 border border-[#C5A059]/70 flex items-center justify-center shrink-0">
@@ -232,56 +231,57 @@ export function HomePage({ onNavigate }) {
           <ScrollReveal delayMs={80}>
             <DiscoveryFilterTabs
               activeTab={activeTab}
-              onChange={(tab) => {
-                setActiveTab(tab);
-                setLightboxIndex(null);
-              }}
+              onChange={setActiveTab}
               counts={tabCounts}
               showVisualCircles
+              showRecentWork={false}
             />
           </ScrollReveal>
 
           {status === 'loading' ? (
-            <GridSkeleton />
-          ) : (activeTab === 'recent-work' ? failed.work : failed.products) ? (
+            <GridSkeleton count={4} />
+          ) : failed.products ? (
             <ErrorPanel onRetry={reload} />
-          ) : (activeTab === 'recent-work' ? RECENT_WORK : filteredProducts).length === 0 ? (
-            <EmptyPanel kind={activeTab === 'recent-work' ? 'work' : 'products'} />
+          ) : filteredProducts.length === 0 ? (
+            <EmptyPanel kind="products" />
           ) : (
-          <div
-            key={activeTab}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
-          >
-            {activeTab === 'recent-work'
-              ? RECENT_WORK.map((work, index) => (
-                  <ScrollReveal
-                    key={work.id}
-                    delayMs={(index % 3) * 80}
-                    className="flex"
-                  >
-                    <div className="w-full flex flex-col">
-                      <WorkCard
-                        item={work}
-                        onOpen={() => setLightboxIndex(index)}
-                      />
-                    </div>
-                  </ScrollReveal>
-                ))
-              : filteredProducts.map((product, index) => (
+            <>
+              <div
+                key={activeTab}
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+              >
+                {homeProducts.map((product, index) => (
                   <ScrollReveal
                     key={product.id}
                     delayMs={(index % 3) * 80}
-                    className="flex"
+                    className={index >= 4 ? 'hidden lg:flex' : 'flex'}
                   >
                     <div className="w-full flex flex-col">
                       <ProductCard
                         product={product}
-                        onView={(p) => setSelectedProduct(p)}
+                        onView={(p, imageIndex = 0) => {
+                          setSelectedProduct(p);
+                          setSelectedImageIndex(imageIndex);
+                        }}
                       />
                     </div>
                   </ScrollReveal>
                 ))}
-          </div>
+              </div>
+
+              <div className="flex justify-center pt-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('products')}
+                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-[#1A1816] hover:bg-[#9A7835] text-white border-2 border-[#C5A059] font-extrabold text-sm transition-colors cursor-pointer"
+                >
+                  <span className={isRtl ? 'leading-[1.9]' : ''}>
+                    {t(UI.homeSections.viewAllProducts)}
+                  </span>
+                  <ArrowIcon className="w-4 h-4 shrink-0" />
+                </button>
+              </div>
+            </>
           )}
         </div>
       </section>
@@ -374,15 +374,9 @@ export function HomePage({ onNavigate }) {
 
       <ProductModal
         product={selectedProduct}
+        initialImageIndex={selectedImageIndex}
         onClose={() => setSelectedProduct(null)}
         onRequestQuote={(catId, title) => onNavigate('quote', catId, title)}
-      />
-
-      <WorkLightbox
-        items={RECENT_WORK}
-        activeIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={setLightboxIndex}
       />
     </div>
   );

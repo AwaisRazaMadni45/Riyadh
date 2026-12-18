@@ -16,6 +16,11 @@ const productSchema = new mongoose.Schema(
       type: [String],
       validate: [(list) => list.length >= 1 && list.length <= 8, 'A product needs 1 to 8 images'],
     },
+    imageCaptions: {
+      type: [{ ar: { ...text }, en: { ...text } }],
+      default: [],
+      validate: [(list) => list.length <= 8, 'A product can have captions for up to 8 images'],
+    },
     isFeatured: { type: Boolean, default: false },
     isActive: { type: Boolean, default: true },
     views: { type: Number, default: 0 },

@@ -21,7 +21,7 @@ export function Navbar({ currentPage, onNavigate }) {
   return (
     <header className="sticky top-0 z-40 bg-[#FFFFFF]/96 backdrop-blur-md border-b border-[#C5A059]/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-2.5 sm:gap-6 h-[68px] sm:h-[72px]">
+        <div className="flex items-center justify-between gap-1.5 min-[380px]:gap-2.5 sm:gap-6 h-[68px] sm:h-[72px]">
           <a
             href="/"
             onClick={(e) => {
@@ -29,17 +29,31 @@ export function Navbar({ currentPage, onNavigate }) {
               handleNav('home');
             }}
             aria-label={t(BUSINESS.brandName)}
-            className="min-h-[44px] flex items-center gap-2 sm:gap-2.5 text-start cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] rounded-md min-w-0"
+            className="min-h-[44px] flex items-center gap-1.5 sm:gap-2.5 text-start cursor-pointer whitespace-nowrap min-w-0 flex-1 overflow-hidden lg:flex-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] rounded-md"
           >
-            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#171513] border border-[#C5A059] flex items-center justify-center text-[#EAD8B3] font-cairo font-extrabold text-sm sm:text-base shrink-0">
-              ع
-            </span>
             <span
-              className={`font-extrabold text-[15px] sm:text-xl text-[#171513] ${
-                isRtl ? 'leading-[2.1]' : 'font-luxury-serif tracking-tight'
+              className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#171513] border border-[#C5A059] flex max-[379px]:hidden items-center justify-center text-[#EAD8B3] font-extrabold text-base sm:text-lg shrink-0 ${
+                isRtl ? 'font-cairo' : 'font-luxury-serif'
               }`}
+              aria-hidden="true"
             >
-              {t(BUSINESS.brandShort)}
+              {isRtl ? 'س' : 'R'}
+            </span>
+            <span className="flex flex-col min-w-0 overflow-hidden">
+              <span
+                className={`font-extrabold text-[13px] min-[380px]:text-[15px] sm:text-xl text-[#171513] truncate ${
+                  isRtl ? 'leading-[1.7]' : 'font-luxury-serif leading-tight tracking-tight'
+                }`}
+              >
+                {t(BUSINESS.brandShort)}
+              </span>
+              <span
+                className={`hidden min-[400px]:block text-[10.5px] sm:text-xs font-bold text-[#9A7835] truncate ${
+                  isRtl ? 'leading-[1.7]' : 'leading-tight'
+                }`}
+              >
+                {t(BUSINESS.brandTagline)}
+              </span>
             </span>
           </a>
 
@@ -78,7 +92,7 @@ export function Navbar({ currentPage, onNavigate }) {
             })}
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <LanguageToggle />
 
             <button

@@ -1,22 +1,20 @@
-import { MessageCircle } from 'lucide-react';
+import { ChevronDown, MessageCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import {
-  DiscoveryFilterTabs,
-  getTabForCategory,
-  TAB_CATEGORY_MAP,
-} from '../components/DiscoveryFilterTabs';
 import { EmptyPanel, ErrorPanel, GridSkeleton } from '../components/DataStates';
 import { ProductCard } from '../components/ProductCard';
 import { ProductModal } from '../components/ProductModal';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { SectionHeader } from '../components/SectionHeader';
-import { WorkCard } from '../components/WorkCard';
-import { WorkLightbox } from '../components/WorkLightbox';
 import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
 import { getWhatsAppUrl } from '../data/business';
 import { CATEGORIES } from '../data/catalog';
 import { UI } from '../data/translations';
+
+// Products page: same flow as the Gallery page (one filter row, a grid of
+// individual cards, click a card to open all of its images). It only uses the
+// products data; Gallery photos stay in the Gallery page.
+const PAGE_SIZE = 12;
 
 export function ProductsPage({
   selectedCategory,
@@ -24,167 +22,114 @@ export function ProductsPage({
   onRequestQuote,
 }) {
   const { lang, t, isRtl } = useLanguage();
-  const { products: PRODUCTS, work: RECENT_WORK, status, failed, reload } = useSiteData();
+  const { products: PRODUCTS, status, failed, reload } = useSiteData();
 
-  const [activeTab, setActiveTab] = useState(() =>
-    selectedCategory === 'all' ? 'all' : getTabForCategory(selectedCategory)
-  );
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   useEffect(() => {
-    if (selectedCategory !== 'all') {
-      setActiveTab(getTabForCategory(selectedCategory));
-    }
+    setVisibleCount(PAGE_SIZE);
   }, [selectedCategory]);
 
-  const handleMainTabChange = (tab) => {
-    setActiveTab(tab);
-    setLightboxIndex(null);
-    if (tab === 'all' || tab === 'recent-work') {
-      onSelectCategory('all');
-    } else if (
-      selectedCategory !== 'all' &&
-      !TAB_CATEGORY_MAP[tab].includes(selectedCategory)
-    ) {
-      onSelectCategory('all');
-    }
-  };
-
-  const handleCategoryClick = (cat) => {
-    onSelectCategory(cat);
-    setLightboxIndex(null);
-    if (cat === 'all') {
-      if (activeTab === 'recent-work') {
-        setActiveTab('all');
-      }
-    } else {
-      setActiveTab(getTabForCategory(cat));
-    }
-  };
-
-  const tabCounts = {
-    all: PRODUCTS.length,
-    'wave-curtains': PRODUCTS.filter((p) =>
-      TAB_CATEGORY_MAP['wave-curtains'].includes(p.categoryId)
-    ).length,
-    'blackout-sheer': PRODUCTS.filter((p) =>
-      TAB_CATEGORY_MAP['blackout-sheer'].includes(p.categoryId)
-    ).length,
-    'arabic-majlis': PRODUCTS.filter((p) =>
-      TAB_CATEGORY_MAP['arabic-majlis'].includes(p.categoryId)
-    ).length,
-    'lshape-american': PRODUCTS.filter((p) =>
-      TAB_CATEGORY_MAP['lshape-american'].includes(p.categoryId)
-    ).length,
-    upholstery: PRODUCTS.filter((p) =>
-      TAB_CATEGORY_MAP.upholstery.includes(p.categoryId)
-    ).length,
-    'recent-work': RECENT_WORK.length,
-  };
+  const countFor = (id) => PRODUCTS.filter((p) => p.categoryId === id).length;
 
   const filteredProducts =
-    activeTab === 'recent-work'
-      ? []
-      : selectedCategory !== 'all'
-        ? PRODUCTS.filter((p) => p.categoryId === selectedCategory)
-        : activeTab === 'all'
-          ? PRODUCTS
-          : PRODUCTS.filter((p) => TAB_CATEGORY_MAP[activeTab].includes(p.categoryId));
+    selectedCategory === 'all'
+      ? PRODUCTS
+      : PRODUCTS.filter((p) => p.categoryId === selectedCategory);
 
   const activeCategoryObj =
-    activeTab !== 'recent-work' && selectedCategory !== 'all'
+    selectedCategory !== 'all'
       ? CATEGORIES.find((c) => c.id === selectedCategory) ?? null
       : null;
 
-  const gridKey = `${activeTab}-${selectedCategory}`;
+  // Hide categories that have no products yet, but never the selected one.
+  const visibleCategories = CATEGORIES.filter(
+    (cat) => countFor(cat.id) > 0 || cat.id === selectedCategory
+  );
+
+  const chipBase = `min-h-[44px] shrink-0 cursor-pointer snap-start whitespace-nowrap rounded-xl border px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
+    isRtl ? 'leading-[2.1]' : ''
+  }`;
+  const chipActive = 'border-[#C5A059] bg-[#1A1816] text-[#EAD8B3] shadow-xs';
+  const chipIdle =
+    'border-[#C5A059]/30 bg-white text-[#1A1816] hover:border-[#C5A059] hover:bg-[#FAF8F5]';
+
+  const selectCategory = (id) => {
+    onSelectCategory(id);
+    setSelectedProduct(null);
+  };
 
   return (
-    <div className="bg-[#FAF8F5] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-8">
+    <div className="bg-[#FAF8F5] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-8">
         <SectionHeader
           asH1
           pill={t(UI.productsPage.pill)}
           headingPrefix={t(UI.productsPage.headingA)}
           headingHighlight={t(UI.productsPage.headingGold)}
           highlightTone="gold"
-          subtitle={t(UI.homeSections.categoriesSub)}
+          subtitle={t(UI.productsPage.sub)}
         />
 
-        <DiscoveryFilterTabs
-          activeTab={activeTab}
-          onChange={handleMainTabChange}
-          counts={tabCounts}
-        />
-
-        <div className="space-y-2.5">
-          <p
-            className={`text-xs sm:text-sm font-bold text-[#9A7835] ${
-              isRtl ? 'leading-[2.1]' : ''
-            }`}
-          >
-            {t(UI.discovery.categorySubFilterLabel)}
-          </p>
-
-          <div className="w-full max-w-full overflow-x-auto no-scrollbar pb-1">
+        <div className="space-y-3">
+          <div className="no-scrollbar -mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
             <div
               role="group"
-              aria-label="6 Category filters"
-              className="inline-flex sm:flex sm:flex-wrap items-center gap-2"
+              aria-label={t(UI.productsPage.allFilter)}
+              className="flex w-max snap-x gap-2 sm:w-auto sm:flex-wrap"
             >
               <button
                 type="button"
-                onClick={() => handleCategoryClick('all')}
-                aria-pressed={selectedCategory === 'all' && activeTab !== 'recent-work'}
-                className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
-                  isRtl ? 'leading-[2.1]' : ''
-                } ${
-                  selectedCategory === 'all' && activeTab !== 'recent-work'
-                    ? 'bg-[#1A1816] text-[#EAD8B3] border-[#C5A059] shadow-xs'
-                    : 'bg-[#FFFFFF] text-[#1A1816] border-[#C5A059]/25 hover:border-[#C5A059]'
-                }`}
+                onClick={() => selectCategory('all')}
+                aria-pressed={selectedCategory === 'all'}
+                className={`${chipBase} ${selectedCategory === 'all' ? chipActive : chipIdle}`}
               >
-                {t(UI.discovery.allSixCategories)} ({PRODUCTS.length})
+                {t(UI.discovery.tabs.all)} ({PRODUCTS.length})
               </button>
 
-              {CATEGORIES.map((cat) => {
-                const isActive =
-                  activeTab !== 'recent-work' && selectedCategory === cat.id;
-                const count = PRODUCTS.filter((p) => p.categoryId === cat.id).length;
+              {visibleCategories.map((cat) => {
+                const isActive = selectedCategory === cat.id;
                 return (
                   <button
                     key={cat.id}
                     type="button"
-                    onClick={() => handleCategoryClick(cat.id)}
+                    onClick={() => selectCategory(cat.id)}
                     aria-pressed={isActive}
-                    className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
-                      isRtl ? 'leading-[2.1]' : ''
-                    } ${
-                      isActive
-                        ? 'bg-[#C5A059] text-[#1A1816] border-[#9A7835] shadow-xs'
-                        : 'bg-[#FFFFFF] text-[#1A1816] border-[#C5A059]/25 hover:border-[#C5A059]'
-                    }`}
+                    className={`${chipBase} ${isActive ? chipActive : chipIdle}`}
                   >
-                    {t(cat.title)} ({count})
+                    {t(cat.title)} ({countFor(cat.id)})
                   </button>
                 );
               })}
             </div>
           </div>
+
+          {status !== 'loading' && !failed.products && filteredProducts.length > 0 && (
+            <p
+              className={`text-xs font-semibold text-[#7A7268] sm:text-sm ${
+                isRtl ? 'leading-[2.1]' : ''
+              }`}
+            >
+              {Math.min(visibleCount, filteredProducts.length)} {t(UI.productsPage.ofLabel)}{' '}
+              {filteredProducts.length} {t(UI.productsPage.itemsLabel)}
+            </p>
+          )}
         </div>
 
         {activeCategoryObj && (
-          <div className="p-6 sm:p-8 rounded-2xl bg-[#1A1816] text-[#FAF8F5] border border-[#C5A059]/60 flex flex-col md:flex-row md:items-center justify-between gap-6 animate-fade-grid">
-            <div className="space-y-2 max-w-3xl">
+          <div className="animate-fade-grid flex flex-col justify-between gap-5 rounded-2xl border border-[#C5A059]/60 bg-[#1A1816] p-5 text-[#FAF8F5] sm:p-7 md:flex-row md:items-center">
+            <div className="max-w-3xl space-y-2">
               <h2
-                className={`text-xl sm:text-2xl font-extrabold text-[#EAD8B3] ${
+                className={`text-lg font-extrabold text-[#EAD8B3] sm:text-2xl ${
                   isRtl ? 'leading-[2.1]' : 'font-luxury-serif'
                 }`}
               >
                 {t(activeCategoryObj.title)}
               </h2>
               <p
-                className={`text-sm sm:text-base text-[#FAF8F5]/85 ${
+                className={`text-sm text-[#FAF8F5]/85 sm:text-base ${
                   isRtl ? 'leading-[2.1]' : 'leading-relaxed'
                 }`}
               >
@@ -198,9 +143,9 @@ export function ProductsPage({
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#C5A059] hover:bg-[#EAD8B3] text-[#1A1816] font-extrabold text-sm transition-colors shrink-0 text-center"
+              className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C5A059] px-6 py-3 text-center text-sm font-extrabold text-[#1A1816] transition-colors hover:bg-[#EAD8B3]"
             >
-              <MessageCircle className="w-4 h-4 shrink-0" />
+              <MessageCircle className="h-4 w-4 shrink-0" />
               <span className={isRtl ? 'leading-[1.9]' : ''}>
                 {t(UI.discovery.orderWhatsappBtn)}
               </span>
@@ -210,59 +155,56 @@ export function ProductsPage({
 
         {status === 'loading' ? (
           <GridSkeleton />
-        ) : (activeTab === 'recent-work' ? failed.work : failed.products) ? (
+        ) : failed.products ? (
           <ErrorPanel onRetry={reload} />
-        ) : (activeTab === 'recent-work' ? RECENT_WORK : filteredProducts).length === 0 ? (
-          <EmptyPanel kind={activeTab === 'recent-work' ? 'work' : 'products'} />
+        ) : filteredProducts.length === 0 ? (
+          <EmptyPanel kind="products" />
         ) : (
-        <div
-          key={gridKey}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
-        >
-          {activeTab === 'recent-work'
-            ? RECENT_WORK.map((work, index) => (
-                <ScrollReveal
-                  key={work.id}
-                  delayMs={(index % 3) * 80}
-                  className="flex"
-                >
-                  <div className="w-full flex flex-col">
-                    <WorkCard
-                      item={work}
-                      onOpen={() => setLightboxIndex(index)}
-                    />
-                  </div>
-                </ScrollReveal>
-              ))
-            : filteredProducts.map((product, index) => (
-                <ScrollReveal
-                  key={product.id}
-                  delayMs={(index % 3) * 80}
-                  className="flex"
-                >
-                  <div className="w-full flex flex-col">
-                    <ProductCard
-                      product={product}
-                      onView={(p) => setSelectedProduct(p)}
-                    />
-                  </div>
-                </ScrollReveal>
-              ))}
-        </div>
+          <>
+          <div
+            key={selectedCategory}
+            className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8"
+          >
+            {filteredProducts.slice(0, visibleCount).map((product, index) => (
+              <ScrollReveal
+                key={product.id}
+                delayMs={(index % 3) * 80}
+                className="flex"
+              >
+                <div className="flex w-full min-w-0 flex-col">
+                  <ProductCard
+                    product={product}
+                    onView={(p, imageIndex = 0) => {
+                      setSelectedProduct(p);
+                      setSelectedImageIndex(imageIndex);
+                    }}
+                  />
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          {filteredProducts.length > visibleCount && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+                className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-[#C5A059] bg-[#1A1816] px-8 py-3 text-sm font-extrabold text-[#EAD8B3] transition-colors hover:bg-[#9A7835] hover:text-white"
+              >
+                <span className={isRtl ? 'leading-[1.9]' : ''}>{t(UI.productsPage.loadMore)}</span>
+                <ChevronDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+          </>
         )}
       </div>
 
       <ProductModal
         product={selectedProduct}
+        initialImageIndex={selectedImageIndex}
         onClose={() => setSelectedProduct(null)}
         onRequestQuote={onRequestQuote}
-      />
-
-      <WorkLightbox
-        items={RECENT_WORK}
-        activeIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onChangeIndex={setLightboxIndex}
       />
     </div>
   );
